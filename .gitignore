@@ -1,0 +1,27 @@
+# Local environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+
+# Local data, training outputs, and model weights
+/data/
+/artifacts/
+/checkpoints/
+/outputs/
+/runs/
+*.npz
+*.npy
+*.keras
+*.h5
+*.hdf5
+*.ckpt
+*.weights.*
+*.tflite
+*.zip
+*.tar.gz
