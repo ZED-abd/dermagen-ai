@@ -2,7 +2,7 @@
 
 Projet académique de génération conditionnelle d’images dermatologiques sur DermaMNIST+ (RGB, 64 × 64). L’objectif est de mesurer si des exemples synthétiques ajoutés au jeu d’entraînement améliorent la classification des classes minoritaires, et de comparer cette méthode à des alternatives simples.
 
-**État de ce dépôt :** structure, chargement des partitions, CNN de référence sans augmentation et modèles génératifs modulaires AE, VAE, CVAE et cGAN. Le notebook expérimental, ses poids et ses résultats historiques restent à part. Les tests ci-dessous ne reproduisent pas la campagne historique.
+**État de ce dépôt :** structure, chargement des partitions, CNN de référence sans augmentation, modèles génératifs modulaires AE, VAE, CVAE et cGAN, génération conditionnelle et métriques d’évaluation. Le notebook expérimental, ses poids et ses résultats historiques restent à part. Les tests ci-dessous ne reproduisent pas la campagne historique.
 
 ## Protocole
 
@@ -37,6 +37,24 @@ generator, discriminator, update_gan = build_cgan()
 
 Les constructeurs ne chargent pas de données et ne lancent aucun entraînement. Les modèles initialisés ne sont pas des checkpoints de la campagne historique ; leurs sorties non entraînées ne sont pas des exemples médicaux. Pour le cGAN, `update_gan(images, classes)` reçoit un mini-lot normalisé et des indices entiers.
 
+## Génération et évaluation
+
+Le module `dermagen/evaluation.py` applique des quotas de classes identiques à un décodeur CVAE et à un générateur cGAN entraînés sur Train, en générant par mini-lots à partir d'une graine explicite. Les quotas ci-dessous sont **illustratifs** ; ils ne reproduisent pas les quotas historiques :
+
+```python
+from dermagen.evaluation import generate_conditioned, augment_training
+
+quotas = {"akiec": 2, "df": 2, "vasc": 2}
+# decoder_cvae et generator_cgan doivent déjà être entraînés sur Train.
+x_cvae, y_cvae = generate_conditioned(decoder_cvae, quotas, seed=42)
+x_cgan, y_cgan = generate_conditioned(generator_cgan, quotas, seed=42)
+x_aug, y_aug = augment_training(x_train, y_train, x_cvae, y_cvae)
+```
+
+Les variantes conservent le même jeu réel ; les images de validation et Test ne sont pas augmentées. `classification_metrics(y_true, y_pred)` calcule la matrice de confusion, l'accuracy, le F1 macro, la balanced accuracy et les rappels par classe. `evaluate_frozen_test(model, chemin_npz, checkpoints_frozen=True)` n'ouvre Test qu'après confirmation explicite du gel (aucun fit, aucune sélection de modèle). Cette confirmation ne remplace pas la discipline expérimentale : évaluer une seule fois chaque scénario gelé, puis archiver les résultats.
+
+[Mesures historiques agrégées](results/historical_metrics.csv) : quatre F1 macro Test attestés de la campagne d'origine, graine 42 (une seule campagne). Ces nombres ne proviennent pas des smoke tests et ne représentent pas une nouvelle exécution. Les autres mesures et quotas exacts ne sont pas publiés ici faute de relecture indépendante du notebook d'origine. L'interprétation des résultats et la réflexion éthique restent des contributions documentaires séparées.
+
 ## Organisation
 
 - [`notebooks/`](notebooks/README.md) : emplacement de la version assainie du notebook.
@@ -47,4 +65,4 @@ Le code cible TensorFlow/Keras et Google Colab ou Kaggle avec un plafond de 12 G
 
 **Usage pédagogique uniquement.** Le projet ne valide ni un diagnostic ni un usage clinique ; les images générées ne doivent pas être utilisées à ces fins.
 
-L’initialisation et le support technique des 21 et 22 décembre ont été préparés avec l’assistance d’un agent IA. Cette mention ne constitue pas une attribution de travail individuel aux membres de l’équipe.
+L’initialisation et le support technique des 21, 22 et 23 décembre ont été préparés avec l’assistance d’un agent IA. Cette mention ne constitue pas une attribution de travail individuel aux membres de l’équipe.
