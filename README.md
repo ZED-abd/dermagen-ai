@@ -2,7 +2,7 @@
 
 Projet académique de génération conditionnelle d’images dermatologiques sur DermaMNIST+ (RGB, 64 × 64). L’objectif est de mesurer si des exemples synthétiques ajoutés au jeu d’entraînement améliorent la classification des classes minoritaires, et de comparer cette méthode à des alternatives simples.
 
-**État de ce dépôt :** structure, chargement des partitions, CNN de référence sans augmentation, modèles génératifs modulaires AE, VAE, CVAE et cGAN, génération conditionnelle et métriques d’évaluation. Le notebook expérimental, ses poids et ses résultats historiques restent à part. Les tests ci-dessous ne reproduisent pas la campagne historique.
+**État de ce dépôt :** structure, chargement des partitions, CNN de référence sans augmentation, modèles génératifs modulaires AE, VAE, CVAE et cGAN, génération conditionnelle, métriques d’évaluation et interface Gradio locale. Le notebook expérimental, ses poids et ses résultats historiques restent à part. Les tests ci-dessous ne reproduisent pas la campagne historique.
 
 ## Protocole
 
@@ -16,7 +16,7 @@ Projet académique de génération conditionnelle d’images dermatologiques sur
 Sur Python 3.12, installer NumPy et TensorFlow CPU dans un environnement virtuel, puis exécuter :
 
 ```sh
-python -m pip install numpy tensorflow-cpu==2.20.0
+python -m pip install -r requirements-demo.txt
 python -m unittest discover -s tests -v
 ```
 
@@ -55,6 +55,20 @@ Les variantes conservent le même jeu réel ; les images de validation et Test n
 
 [Mesures historiques agrégées](results/historical_metrics.csv) : quatre F1 macro Test attestés de la campagne d'origine, graine 42 (une seule campagne). Ces nombres ne proviennent pas des smoke tests et ne représentent pas une nouvelle exécution. Les autres mesures et quotas exacts ne sont pas publiés ici faute de relecture indépendante du notebook d'origine. L'interprétation des résultats et la réflexion éthique restent des contributions documentaires séparées.
 
+## Reproductibilité et démonstration
+
+- Graine de référence : 42. Les constructeurs des réseaux initialisent cette graine, et la génération conditionnelle utilise un générateur NumPy avec une graine explicite. Une graine fixe n'assure pas une identité bit à bit entre GPU, CPU ou versions logicielles.
+- Environnement de vérification : Python 3.12, TensorFlow CPU 2.20.0, Keras 3.16.0, NumPy 2.5.5 et Gradio 5.49.1 (`requirements-demo.txt`). Ce n'est pas une preuve des versions historiques du notebook. Les tests s'exécutent sans archive réelle ni poids historiques.
+- Distinguer les checkpoints de la campagne déjà gelée des modèles initialisés pour les tests ; aucun recalcul du Test pour cette étape.
+- Exécuter la démonstration avec le **décodeur CVAE ou générateur cGAN entraîné sur Train** sauvegardé localement au format Keras. Exporter cet objet depuis le notebook privé avec `decoder_cvae.save("checkpoints/decoder_cvae.keras")` (adapter le nom à l'objet déjà entraîné), sans relancer d'entraînement ni versionner les poids.
+
+```sh
+python -m pip install -r requirements-demo.txt
+python -m dermagen.demo --checkpoint checkpoints/decoder_cvae.keras
+```
+
+L'interface utilise un checkpoint explicitement choisi, propose les sept classes, 1 à 8 images et une graine. Elle n'accepte ni images cliniques ni uploads de modèles ; lancer uniquement avec un checkpoint local de confiance. Elle écoute exclusivement sur 127.0.0.1, sans lien public. Aucun modèle aléatoire n'est fourni en remplacement d'un checkpoint absent. Les sorties sont synthétiques et ne permettent aucun diagnostic. Le test d'interface s'effectue avec un modèle non entraîné ; il ne prouve pas la qualité des images historiques.
+
 ## Organisation
 
 - [`notebooks/`](notebooks/README.md) : emplacement de la version assainie du notebook.
@@ -65,4 +79,4 @@ Le code cible TensorFlow/Keras et Google Colab ou Kaggle avec un plafond de 12 G
 
 **Usage pédagogique uniquement.** Le projet ne valide ni un diagnostic ni un usage clinique ; les images générées ne doivent pas être utilisées à ces fins.
 
-L’initialisation et le support technique des 21, 22 et 23 décembre ont été préparés avec l’assistance d’un agent IA. Cette mention ne constitue pas une attribution de travail individuel aux membres de l’équipe.
+L’initialisation et le support technique des 21, 22, 23 et 24 décembre ont été préparés avec l’assistance d’un agent IA. Cette mention ne constitue pas une attribution de travail individuel aux membres de l’équipe.
