@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "status": "partial_manifest_of_frozen_historical_run",
+  "sources": [
+    "results/historical_metrics_provenance.md",
+    "results/historical_metrics_full.csv",
+    "docs/release-checklist.md"
+  ],
+  "dataset": {
+    "name": "DermaMNIST+",
+    "distribution": "MedMNIST+ v3.0",
+    "record": "https://zenodo.org/records/10519652",
+    "archive_name": "dermamnist_64.npz",
+    "local_path": "data/dermamnist_64.npz",
+    "md5": "b70a2f5635c6199aeaa28c31d7202e1f",
+    "image_shape": [64, 64, 3],
+    "classes": ["akiec", "bcc", "bkl", "df", "mel", "nv", "vasc"],
+    "split_sizes": {"train": 7007, "val": 1003, "test": 2005},
+    "normalization": {"dtype": "float32", "divisor": 255},
+    "verified_class_counts": {
+      "train": [228, 359, 769, 80, 779, 4693, 99],
+      "val": [33, 52, 110, 12, 111, 671, 14],
+      "test": null
+    }
+  },
+  "campaign": {
+    "seed": 42,
+    "cnn_epochs": 12,
+    "generator_epochs": 15,
+    "latent_dimension": 32,
+    "train_only_additional_quotas": {
+      "akiec": 131, "bcc": 0, "bkl": 0, "df": 279,
+      "mel": 0, "nv": 0, "vasc": 260
+    },
+    "tstr_images_per_class": 256,
+    "scenarios": [
+      "real_only",
+      "classic_augmentation",
+      "oversampling",
+      "real_plus_cvae",
+      "tstr_cvae",
+      "real_plus_cgan",
+      "tstr_cgan"
+    ],
+    "final_prediction_rule": "argmax",
+    "metrics": ["accuracy", "macro_f1", "balanced_accuracy", "recall_by_class"],
+    "frozen_test": true
+  },
+  "historical_environment": {
+    "python": "3.13.18",
+    "tensorflow": "2.22.0",
+    "keras": "3.15.1",
+    "gpu": "Tesla T4"
+  }
+}

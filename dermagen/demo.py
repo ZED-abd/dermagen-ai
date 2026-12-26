@@ -65,7 +65,7 @@ def build_demo(model):
         nombre = gr.Slider(1, MAX_IMAGES, value=4, step=1, label="Nombre d'images")
         seed = gr.Number(value=42, precision=0, label="Graine")
         button = gr.Button("Générer")
-        gallery = gr.Gallery(label="Images synthétiques", columns=4, interactive=False)
+        gallery = gr.Gallery(label="Images synthétiques", columns=4, interactive=False, format="png")
 
         def generate(classe, nombre, seed):
             try:
