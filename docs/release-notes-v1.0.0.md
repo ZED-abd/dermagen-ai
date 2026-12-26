@@ -4,12 +4,12 @@
 
 ## Contenu candidat
 
-- Notebook Colab original assaini : 40 cellules, sorties et métadonnées privées supprimées, campagne complète et Test final désactivés par défaut.
+- Neuf notebooks indépendants numérotés, de l’exploration à la démo, avec contrôles sur fixtures ; script de téléchargement officiel et utilitaires communs. Notebook Colab original assaini : 40 cellules, sorties et métadonnées privées supprimées, campagne complète et Test final désactivés par défaut.
 - Pipeline RGB DermaMNIST+ 64 × 64, CNN, AE, VAE, CVAE et cGAN ; archive officielle et Train/Validation vérifiés.
 - Comparaison historique de sept scénarios, 14 matrices originales Validation/Test, deux matrices de référence et neuf graphiques ; traçabilité et script de vérification des agrégats.
 - Chargement des poids historiques CVAE/cGAN et validation locale réelle de Gradio ; format PNG sans perte.
 - Structure `configs/`, dossier local `data/` avec guide, exclusions Git ; documentation dataset, architectures, éthique et rapport scientifique.
-- 33 tests CPU réussis en installation propre, contrôles documentaires et configuration CI en lecture seule, garde-fous du notebook, sans nouvelle campagne ni nouveau Test.
+- 41 tests CPU réussis dans l’environnement de vérification isolé, dont les neuf notebooks en mode court et le téléchargement simulé, contrôles documentaires et configuration CI en lecture seule, garde-fous du notebook, sans nouvelle campagne ni nouveau Test.
 
 ## Avant de publier
 
