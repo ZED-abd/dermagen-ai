@@ -53,7 +53,7 @@ x_aug, y_aug = augment_training(x_train, y_train, x_cvae, y_cvae)
 
 Les variantes conservent le même jeu réel ; les images de validation et Test ne sont pas augmentées. `classification_metrics(y_true, y_pred)` calcule la matrice de confusion, l'accuracy, le F1 macro, la balanced accuracy et les rappels par classe. `evaluate_frozen_test(model, chemin_npz, checkpoints_frozen=True)` n'ouvre Test qu'après confirmation explicite du gel (aucun fit, aucune sélection de modèle). Cette confirmation ne remplace pas la discipline expérimentale : évaluer une seule fois chaque scénario gelé, puis archiver les résultats.
 
-[Mesures historiques agrégées](results/historical_metrics.csv) : quatre F1 macro Test attestés de la campagne d'origine, graine 42 (une seule campagne). Ces nombres ne proviennent pas des smoke tests et ne représentent pas une nouvelle exécution. Les autres mesures et quotas exacts ne sont pas publiés ici faute de relecture indépendante du notebook d'origine. L'interprétation des résultats et la réflexion éthique restent des contributions documentaires séparées.
+[Mesures historiques agrégées](results/historical_metrics_full.csv) : sept scénarios sur Validation et Test, graine 42 (une seule campagne), retranscrits le 26 décembre à partir des sorties conservées dans le notebook. La [note de traçabilité](results/historical_metrics_provenance.md) précise le protocole, les quotas et les limites ; les quatre valeurs initiales restent dans `historical_metrics.csv`. Aucun fit ni nouveau score Test. L'interprétation et l'éthique restent des contributions documentaires séparées.
 
 ## Reproductibilité et démonstration
 
@@ -68,6 +68,17 @@ python -m dermagen.demo --checkpoint checkpoints/decoder_cvae.keras
 ```
 
 L'interface utilise un checkpoint explicitement choisi, propose les sept classes, 1 à 8 images et une graine. Elle n'accepte ni images cliniques ni uploads de modèles ; lancer uniquement avec un checkpoint local de confiance. Elle écoute exclusivement sur 127.0.0.1, sans lien public. Aucun modèle aléatoire n'est fourni en remplacement d'un checkpoint absent. Les sorties sont synthétiques et ne permettent aucun diagnostic. Le test d'interface s'effectue avec un modèle non entraîné ; il ne prouve pas la qualité des images historiques.
+
+### Import des artefacts privés du notebook et contrôle sans entraînement
+
+Le notebook a exporté un ZIP privé `DermaGen_AI_validation_et_poids.zip` ; ses poids seuls sont compatibles avec l'architecture conditionnelle du dépôt. Ne pas publier ce ZIP, les données ou les poids. Décompresser localement dans un dossier exclu de Git (par exemple `artifacts/`), puis vérifier :
+
+```sh
+python -m dermagen.verify_artifacts --data data/dermamnist_64.npz --cvae-weights artifacts/poids_inference/cvae_decodeur.weights.h5 --cgan-weights artifacts/poids_inference/cgan_generateur.weights.h5
+python -m dermagen.demo --weights artifacts/poids_inference/cvae_decodeur.weights.h5 --model cvae
+```
+
+Chaque artefact peut être vérifié séparément. La commande contrôle le MD5 officiel avant de charger exclusivement Train/Validation ; elle produit uniquement des agrégats et, pour les poids locaux de confiance, vérifie quatre sorties RGB à graine fixe, sans fit ni lecture des tableaux Test. Une vérification de forme ne prouve ni la provenance d'entraînement ni la qualité clinique. Pour le cGAN, choisir `--model cgan` et le fichier `cgan_generateur.weights.h5`. La démo reste locale.
 
 ## Organisation
 

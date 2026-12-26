@@ -27,3 +27,13 @@ Périmètre : branche main examinée au [commit f0a5049](https://github.com/ZED-
 4. Démonstration locale et perspectives sans usage clinique (2 min).
 
 Verdict : **préparation technique substantielle, version non publiable en l'état**. Quatre jalons techniques sur sept étaient validés lors du suivi précédent ; l'audit final est partiel tant que les livrables documentaires et la reproduction sur données réelles ne sont pas validés. 
+
+## Addendum technique — 26 décembre (seconde passe)
+
+- [x] Relecture du notebook expérimental privé : 7 scénarios de Validation et 7 du Test figé, avec scores et rappels. Les [mesures agrégées complètes et leur provenance](../results/historical_metrics_provenance.md) sont disponibles pour #5/#6. Les valeurs précédentes sont préservées, aucun nouveau Test.
+- [x] Import local explicite des poids d'inférence exportés par le notebook (`.weights.h5`) : le dépôt propose maintenant une commande de validation sans entraînement ni lecture des tableaux Test, et le mode démo correspondant. La sérialisation et le rejet de poids de topologie incompatible ont été testés sur fixtures.
+- [x] Nouvelle vérification CPU dans un environnement propre : compilation, 25 tests réussis sur fixtures et contrôle des agrégats historiques. Les avertissements TensorFlow n’ont pas bloqué les tests.
+- [ ] Exécuter `python -m dermagen.verify_artifacts` avec l'archive Zenodo originale et les deux poids privés de la campagne. La source et le MD5 officiels ont été confirmés ; le téléchargement de l'archive a renvoyé HTTP 403 depuis l'environnement de vérification. L'archive privée des poids existe dans les sorties sauvegardées du notebook, mais son téléchargement automatique n'a pas abouti. Aucune validation des vrais poids dans le dépôt n'est revendiquée.
+- [ ] Compléter les livrables de #3 à #6 et la relecture de soutenance avant tag/release.
+
+Résumé : la modularisation et la traçabilité sont avancées ; la validation sur les artefacts réels demeure distincte des tests sur fixtures. Assistance IA, aucune publication de données ou poids.

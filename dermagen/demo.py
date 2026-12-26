@@ -29,6 +29,21 @@ def load_generator(path):
     return model
 
 
+def load_generator_weights(path, model_type):
+    """Restore the saved notebook decoder weights without fitting anything."""
+    from .generative import build_decoder
+
+    path = Path(path)
+    if not path.name.endswith(".weights.h5") or not path.is_file():
+        raise ValueError("Indiquez un fichier .weights.h5 local existant et de confiance.")
+    names = {"cvae": "decodeur_cvae", "cgan": "generateur_cgan"}
+    if model_type not in names:
+        raise ValueError("Choisir cvae ou cgan pour les poids du notebook.")
+    model = build_decoder(conditional=True, name=names[model_type])
+    model.load_weights(path)  # Strict topology matching; no skip_mismatch.
+    return model
+
+
 def generate_gallery(model, classe, nombre, seed):
     if classe not in CLASSES:
         raise ValueError("Classe inconnue.")
@@ -64,10 +79,18 @@ def build_demo(model):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checkpoint", required=True, type=Path,
-                        help="Décodeur CVAE ou générateur cGAN .keras de confiance, local et déjà entraîné.")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--checkpoint", type=Path,
+                        help="Modèle conditionnel .keras local, de confiance et déjà entraîné.")
+    source.add_argument("--weights", type=Path,
+                        help="Poids d'inférence .weights.h5 exportés par le notebook, locaux et de confiance.")
+    parser.add_argument("--model", choices=("cvae", "cgan"),
+                        help="Type du générateur ; obligatoire avec --weights.")
     args = parser.parse_args()
-    model = load_generator(args.checkpoint)
+    if args.weights and not args.model:
+        parser.error("--weights exige --model cvae ou cgan.")
+    model = (load_generator_weights(args.weights, args.model) if args.weights
+             else load_generator(args.checkpoint))
     build_demo(model).launch(share=False, server_name="127.0.0.1", show_api=False)
 
 
