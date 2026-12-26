@@ -32,7 +32,9 @@ jobs:
           python -m pip check
       - name: Compile and run tests on synthetic fixtures
         run: |
-          python -m compileall -q dermagen tests results/verify_historical_figures.py
+          python -m compileall -q dermagen src demo data/download_dataset.py tests results/verify_historical_figures.py
           python -m unittest discover -s tests -v
+          python demo/app.py --help
+          python data/download_dataset.py --help
       - name: Check historical aggregate evidence
         run: python results/verify_historical_figures.py

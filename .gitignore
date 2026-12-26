@@ -10,9 +10,10 @@ __pycache__/
 !.env.example
 
 # Local data, training outputs, and model weights
-# Keep only the acquisition guide; all local data remain excluded.
+# Keep only the acquisition guide and download script; all local data remain excluded.
 /data/*
 !/data/README.md
+!/data/download_dataset.py
 /artifacts/
 /checkpoints/
 /outputs/

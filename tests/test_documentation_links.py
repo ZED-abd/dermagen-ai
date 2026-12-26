@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class DocumentationLinksTest(unittest.TestCase):
     def test_relative_links_resolve(self):
         documents = [ROOT / "README.md"]
-        for directory in ("docs", "configs", "data", "notebooks", "results"):
+        for directory in ("docs", "configs", "data", "notebooks", "results", "src", "demo"):
             documents.extend((ROOT / directory).rglob("*.md"))
         count = 0
         for document in documents:

@@ -2,7 +2,7 @@
 
 Projet académique de génération conditionnelle d’images dermatologiques sur DermaMNIST+ (RGB, 64 × 64). L’objectif est de mesurer si des exemples synthétiques ajoutés au jeu d’entraînement améliorent la classification des classes minoritaires, et de comparer cette méthode à des alternatives simples.
 
-**État de ce dépôt :** structure, chargement des partitions, CNN de référence sans augmentation, modèles génératifs modulaires AE, VAE, CVAE et cGAN, génération conditionnelle, métriques d’évaluation et interface Gradio locale. Le [notebook expérimental assaini](notebooks/DermaGen_AI.ipynb) est disponible sans sorties ni métadonnées privées ; les poids et archives restent locaux. Les tests ci-dessous ne reproduisent pas la campagne historique.
+**État de ce dépôt :** structure, chargement des partitions, CNN de référence sans augmentation, modèles génératifs modulaires AE, VAE, CVAE et cGAN, génération conditionnelle, métriques d’évaluation et interface Gradio locale. Le [notebook expérimental assaini](notebooks/DermaGen_AI.ipynb) et les [neuf notebooks numérotés](notebooks/README.md) sont disponibles sans sorties ni métadonnées privées ; les poids et archives restent locaux. Les tests ci-dessous ne reproduisent pas la campagne historique.
 
 ## Protocole
 
@@ -20,7 +20,7 @@ python -m pip install -r requirements-demo.txt
 python -m unittest discover -s tests -v
 ```
 
-Les tests CNN et génératifs effectuent des mises à jour sur deux images factices. Le CVAE contrôle aussi la sauvegarde/relecture d'un modèle non entraîné sur le jeu réel, et le cGAN vérifie que les deux réseaux sont mis à jour. Pour charger les données réelles, récupérer `dermamnist_64.npz` depuis le [dépôt officiel MedMNIST+ sur Zenodo](https://zenodo.org/records/10519652), puis appeler `load_for_training(chemin)` dans `dermagen.data` : seules les partitions Train et Validation sont ouvertes. Les images sont normalisées une seule fois et le Test reste réservé à l'évaluation après gel.
+Les tests CNN et génératifs effectuent des mises à jour sur deux images factices. Le CVAE contrôle aussi la sauvegarde/relecture d'un modèle non entraîné sur le jeu réel, et le cGAN vérifie que les deux réseaux sont mis à jour. Pour charger les données réelles, récupérer `dermamnist_64.npz` depuis le [dépôt officiel MedMNIST+ sur Zenodo](https://zenodo.org/records/10519652), ou exécuter `python data/download_dataset.py --accept-terms` après lecture des conditions, puis appeler `load_for_training(chemin)` dans `dermagen.data` : seules les partitions Train et Validation sont ouvertes. Les images sont normalisées une seule fois et le Test reste réservé à l'évaluation après gel.
 
 Le contrôle des agrégats ne requiert que la bibliothèque standard Python :
 
@@ -63,6 +63,20 @@ Les variantes conservent le même jeu réel ; les images de validation et Test n
 
 [Mesures historiques agrégées](results/historical_metrics_full.csv) : sept scénarios sur Validation et Test, graine 42 (une seule campagne), retranscrits le 26 décembre à partir des sorties conservées dans le notebook. La [note de traçabilité](results/historical_metrics_provenance.md) précise le protocole, les quotas et les limites ; les quatre valeurs initiales restent dans `historical_metrics.csv`. Aucun fit ni nouveau score Test. Les [matrices et courbes historiques](results/historical_figures_provenance.md) et l’[analyse d’Ismail](results/README.md) sont disponibles ; la [réflexion éthique](docs/ethics.md) est distincte.
 
+### Résultats principaux (Test historique figé, une graine)
+
+| Scénario | Accuracy | F1 macro |
+| --- | ---: | ---: |
+| CNN réel seul | 68,93 % | 23,34 % |
+| Augmentation classique | 67,88 % | 16,89 % |
+| Sur-échantillonnage | 68,28 % | 28,64 % |
+| Réel + CVAE | 68,23 % | 29,08 % |
+| Réel + cGAN | 67,48 % | 16,68 % |
+| TSTR CVAE | 41,70 % | 19,53 % |
+| TSTR cGAN | 49,93 % | 21,63 % |
+
+Le CVAE dépasse le sur-échantillonnage de 0,45 point de F1 macro sur Test, mais l’ordre s’inverse sur Validation. Une seule graine est documentée : aucune supériorité robuste ni validation clinique n’est démontrée. Voir les [mesures exactes](results/historical_metrics_full.csv) et leur [analyse](results/README.md).
+
 ## Reproductibilité et démonstration
 
 - Graine de référence : 42. Les constructeurs des réseaux initialisent cette graine, et la génération conditionnelle utilise un générateur NumPy avec une graine explicite. Une graine fixe n'assure pas une identité bit à bit entre GPU, CPU ou versions logicielles.
@@ -90,7 +104,9 @@ Les deux poids d’inférence originaux ont été chargés et les seize sorties 
 
 ## Organisation
 
-- [`notebooks/`](notebooks/README.md) : version assainie du notebook original et garde-fous.
+- [`notebooks/`](notebooks/README.md) : notebook intégral assaini et neuf notebooks numérotés, indépendants sur fixtures.
+- [`src/`](src/README.md) : utilitaires communs ; le paquet [dermagen/](dermagen/) préserve l’implémentation métier.
+- [`demo/`](demo/README.md) : point d’entrée de la démonstration locale et consignes de remise privée.
 - [`configs/`](configs/README.md) et [`data/`](data/README.md) : protocole attesté et acquisition locale, sans données versionnées.
 - [`results/`](results/README.md) : résultats et figures agrégés de la campagne historique.
 - [Rapport scientifique final (PDF, 7 pages)](report/DermaGen_AI_Rapport.pdf) : version révisée validée et intégrée par la PR #14.
