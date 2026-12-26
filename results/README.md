@@ -74,7 +74,7 @@ Le rappel rapporte les bonnes prédictions au nombre d’images réelles de la c
 
 ## Matrices de confusion, figures et limites
 
-Le dépôt publie les rappels et les scores agrégés. La répartition des erreurs entre paires de classes nécessite les matrices de confusion ou les prédictions d’origine. Aucune matrice de confusion ni figure authentique de la campagne n’est jointe aux sources publiques consultées. La comparaison visuelle reste en attente de ces artefacts.
+Le dépôt publie les rappels et les scores agrégés. La répartition des erreurs entre paires de classes nécessite les matrices de confusion ou les prédictions d’origine. Les matrices et figures n’étaient pas disponibles lors de l’analyse initiale. Elles sont désormais fournies dans les [matrices historiques](confusion_matrices/) et [figures](figures/), avec leur [provenance](historical_figures_provenance.md). Elles permettent d’examiner les confusions entre classes sans rouvrir Test.
 
 Une seule graine figure dans les tableaux. L’inversion de l’ordre CVAE/sur-échantillonnage entre Validation et Test et le faible écart sur Test invitent à limiter l’interprétation à ces mesures. La dispersion entre entraînements et la stabilité des écarts restent inconnues.
 

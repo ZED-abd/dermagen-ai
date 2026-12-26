@@ -9,11 +9,11 @@
 - Comparaison historique de sept scénarios, 14 matrices originales Validation/Test, deux matrices de référence et neuf graphiques ; traçabilité et script de vérification des agrégats.
 - Chargement des poids historiques CVAE/cGAN et validation locale réelle de Gradio ; format PNG sans perte.
 - Structure `configs/`, dossier local `data/` avec guide, exclusions Git ; documentation dataset, architectures, éthique et rapport scientifique.
-- Tests CPU et garde-fous du notebook, sans nouvelle campagne ni nouveau Test.
+- 33 tests CPU réussis en installation propre, contrôles documentaires et configuration CI en lecture seule, garde-fous du notebook, sans nouvelle campagne ni nouveau Test.
 
 ## Avant de publier
 
-- Validation commune du rapport (issue #6) et déroulé final de la soutenance (issue #2).
+- Rapport révisé validé par Zakaria, PR #14 fusionnée et issue #6 clôturée. [Déroulé de soutenance](soutenance.md) préparé ; répétition en équipe à effectuer avant la présentation.
 - Choix de la licence du code propre, droits et éventuelle redistribution des sorties synthétiques à confirmer séparément par le propriétaire.
 - Relire le dernier diff : pas de poids, images cliniques, données individuelles, sorties synthétiques ni liens privés. Les exemples et la vidéo d'inférence restent privés tant que leur diffusion n'est pas autorisée.
 - Obtenir l'accord explicite du propriétaire avant création du tag ou release publique.
