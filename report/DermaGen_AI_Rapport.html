@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Zakaria Abdelbaki, Amine Khabot, Ismail Lahlou">
+  <title>DermaGen AI · Rapport scientifique</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 21mm 23mm 20mm;
+      @bottom-left {
+        content: "DermaGen AI · Rapport scientifique";
+        font: 9pt Arial, sans-serif;
+        color: #435364;
+      }
+      @bottom-right {
+        content: counter(page) " / " counter(pages);
+        font: 9pt Arial, sans-serif;
+        color: #435364;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #1c2630; font: 11pt/1.53 Georgia, serif; }
+    h1, h2, h3, .meta, table, .caption { font-family: Arial, sans-serif; }
+    h1, h2, h3 { color: #142e42; line-height: 1.17; }
+    h1 { margin: 14pt 0 6pt; font-size: 34pt; }
+    h2 { margin: 0 0 15pt; padding: 0 0 8pt; border-bottom: 1.2pt solid #427282; font-size: 24pt; }
+    h3 { margin: 15pt 0 5pt; font-size: 12.2pt; break-after: avoid; }
+    p { margin: 0 0 9pt; orphans: 3; widows: 3; }
+    a { color: #155268; }
+    .meta { font-size: 10pt; color: #374c5c; }
+    .subtitle { font: 17pt/1.25 Arial, sans-serif; color: #28566a; margin: 0 0 20pt; }
+    .intro h2 { margin-top: 23pt; }
+    .question { padding: 10pt 12pt; margin: 12pt 0; border-left: 2pt solid #427282; background: #eef4f5; }
+    table { width: 100%; border-collapse: collapse; margin: 11pt 0 6pt; font-size: 10pt; line-height: 1.34; break-inside: avoid; }
+    th, td { padding: 5pt 6pt; border-bottom: 1px solid #ced8df; text-align: left; vertical-align: top; }
+    thead { background: #e6eef2; color: #142e42; }
+    .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .caption { color: #435364; font-size: 9.3pt; margin: 0 0 11pt; }
+    .references { margin: 0; padding-left: 20pt; font-size: 10.4pt; }
+    .references li { padding-left: 2pt; margin: 0 0 8pt; break-inside: avoid; }
+    @media print {
+      section + section { break-before: page; }
+      body { print-color-adjust: exact; }
+    }
+    @media screen {
+      body { max-width: 800px; margin: 30px auto; padding: 0 26px; }
+      section + section { margin-top: 45px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="intro" aria-labelledby="intro">
+    <p class="meta">École Marocaine des Sciences de l’Ingénieur · Rabat<br>5e année, Data Science et Intelligence Artificielle</p>
+    <h1>DermaGen AI</h1>
+    <p class="subtitle">Augmentation par images synthétiques et classification sur DermaMNIST+</p>
+    <p><strong>Zakaria Abdelbaki · Amine Khabot · Ismail Lahlou</strong></p>
+    <p class="meta">Rapport scientifique · Version pour relecture</p>
+
+    <h2 id="intro">Introduction</h2>
+    <p>Dans un corpus d’images dermatoscopiques déséquilibré, certaines classes disposent de centaines ou de milliers d’exemples, alors que d’autres sont peu représentées. Un classifieur peut donc obtenir une exactitude globale qui reflète surtout les classes fréquentes. DermaGen AI étudie ce problème sur la variante couleur à 64 × 64 pixels de DermaMNIST+.</p>
+    <p>Le rééchantillonnage donne davantage de poids aux exemples rares en les répétant. Un générateur conditionnel peut, en principe, proposer des variations supplémentaires pour une classe donnée. L’intérêt de ces variations dépend à la fois de leur diversité et de leur utilité pour le classifieur sur des images réelles.</p>
+    <p class="question"><strong>Question de recherche.</strong> Sur DermaMNIST+, l’ajout d’images produites par un CVAE ou un cGAN améliore-t-il le F1 macro d’un CNN par rapport à un entraînement sur les images réelles seules ou au sur-échantillonnage ? Les rappels par classe sont nécessaires pour déterminer si les catégories minoritaires bénéficient de cette stratégie.</p>
+    <h3>Périmètre des résultats</h3>
+    <p>Les sorties archivées donnent les scores et rappels de sept scénarios sur Validation et sur Test, pour la graine 42. Sur Test, le CVAE et le sur-échantillonnage améliorent le F1 macro par rapport au CNN réel et se situent à 0,45 point l’un de l’autre. Sur Validation, l’ordre s’inverse. La comparaison porte sur la seule campagne documentée.</p>
+  </section>
+
+  <section aria-labelledby="donnees">
+    <h2 id="donnees">1. Données et préparation</h2>
+    <p>DermaMNIST+ fait partie de la distribution MedMNIST+ 3.0 et dérive de HAM10000, une collection d’images dermatoscopiques provenant de sites de collecte australiens et autrichiens [1–3]. L’expérience retient la résolution 64 × 64 et trois canaux de couleur. Le tableau reprend les effectifs globaux du corpus source. Les effectifs par classe dans chaque partition restent à vérifier.</p>
+    <table aria-label="Effectifs par classe dans HAM10000">
+      <thead><tr><th>Code</th><th>Classe</th><th class="num">Images</th></tr></thead>
+      <tbody>
+        <tr><td>akiec</td><td>Kératoses actiniques et carcinomes intraépithéliaux</td><td class="num">327</td></tr>
+        <tr><td>bcc</td><td>Carcinomes basocellulaires</td><td class="num">514</td></tr>
+        <tr><td>bkl</td><td>Lésions bénignes de type kératosique</td><td class="num">1 099</td></tr>
+        <tr><td>df</td><td>Dermatofibromes</td><td class="num">115</td></tr>
+        <tr><td>mel</td><td>Mélanomes</td><td class="num">1 113</td></tr>
+        <tr><td>nv</td><td>Nævus mélanocytaires</td><td class="num">6 705</td></tr>
+        <tr><td>vasc</td><td>Lésions vasculaires</td><td class="num">142</td></tr>
+        <tr><th colspan="2">Total</th><th class="num">10 015</th></tr>
+      </tbody>
+    </table>
+    <p class="caption">Tableau 1. Effectifs globaux du corpus HAM10000, dans l’ordre des classes du chargeur du projet [3, 4].</p>
+    <h3>Partitions officielles et préparation</h3>
+    <p>Le protocole conserve Train (7 007 images), Validation (1 003) et Test (2 005). Le chargeur vérifie le nombre d’exemples, la forme des tableaux, le type des pixels et l’intervalle des labels. Il convertit les pixels en <code>float32</code>, les divise par 255 et renvoie des indices de classe entiers. Le point d’entrée d’entraînement charge Train et Validation [4].</p>
+    <h3>Conséquences pour la comparaison</h3>
+    <p>Les seuls nævus représentent environ deux tiers des images du corpus source. Il est donc pertinent d’examiner une mesure macro et les rappels de chaque catégorie. Plusieurs photographies peuvent représenter la même lésion. La séparation par patient ou par lésion reste à vérifier à partir des métadonnées de la campagne [3, 4].</p>
+  </section>
+
+  <section aria-labelledby="methodes">
+    <h2 id="methodes">2. Méthodologie et architectures</h2>
+    <p>Les configurations ci-dessous décrivent le code TensorFlow/Keras publié. La note de provenance distingue cet environnement public de la campagne d’origine, exécutée sous Python 3.13.18, TensorFlow 2.22.0 et Keras 3.15.1 sur Tesla T4. Les poids historiques et les journaux d’entraînement complets restent hors du dépôt [4, 7].</p>
+    <h3>CNN de référence</h3>
+    <p>Le réseau reçoit une image RGB et applique trois convolutions 3 × 3 de 16, 32 et 64 filtres, chacune suivie d’un max-pooling. Un pooling moyen global précède la couche à sept sorties softmax. Le constructeur utilise Adam et l’entropie croisée catégorielle à labels entiers. La référence sur images réelles fournit le point de comparaison des mesures publiées.</p>
+    <h3>AE, VAE et CVAE</h3>
+    <p>L’autoencodeur (AE) comprime l’image dans un espace latent de dimension 32 et reconstruit l’entrée par un décodeur convolutionnel. L’erreur quadratique moyenne mesure la reconstruction. Le VAE apprend une moyenne et une log-variance, échantillonne un vecteur latent et ajoute une pénalité KL de poids 0,001 à la perte de reconstruction.</p>
+    <p>Le CVAE ajoute une condition one-hot à sept composantes aux caractéristiques de l’encodeur et à l’entrée du décodeur. Le décodeur seul associe un vecteur latent et une classe à une image RGB. La condition permet de cibler la génération sur une classe déterminée lors de la construction d’un jeu d’entraînement augmenté [5].</p>
+    <h3>cGAN</h3>
+    <p>Le générateur reçoit un vecteur de bruit de dimension 32 et la classe one-hot. Le discriminateur reçoit une image et la classe encodée sous forme de carte spatiale. Il apprend à distinguer les couples réels des couples synthétiques. Le générateur apprend à obtenir un score réel auprès du discriminateur. Les mises à jour utilisent l’entropie croisée binaire sur les logits, avec un optimiseur Adam pour chaque réseau [6].</p>
+    <h3>Stratégies de comparaison</h3>
+    <p>L’augmentation classique applique des transformations à des images existantes. Le sur-échantillonnage répète les exemples sous-représentés. Le CVAE et le cGAN produisent des exemples supplémentaires conditionnés par classe. Pour les variantes avec données réelles, le jeu réel d’entraînement reste commun. Les scénarios TSTR (<em>Train on Synthetic, Test on Real</em>) évaluent un CNN entraîné uniquement sur des images synthétiques.</p>
+  </section>
+
+  <section aria-labelledby="protocole">
+    <h2 id="protocole">3. Protocole expérimental</h2>
+    <h3>Entraînement, validation et gel</h3>
+    <p>Le protocole réserve Train à l’entraînement du CNN et des générateurs ainsi qu’à la définition des quotas d’augmentation. Les quotas doivent être comparables entre le CVAE et le cGAN. Validation sert à choisir les configurations et les checkpoints avant leur gel. L’évaluation finale utilise le Test réel et intervient après le gel. Le point d’entrée public demande une confirmation explicite avant d’ouvrir Test [4].</p>
+    <p>Dans la campagne historique, l’ajout sur Train porte sur 131 images <code>akiec</code>, 279 <code>df</code> et 260 <code>vasc</code>, soit 670 images par générateur. Le sur-échantillonnage ajoute autant de répétitions. Les scénarios TSTR utilisent 256 images synthétiques par classe. Les sept CNN suivent 12 époques et le même nombre de mises à jour. Les générateurs suivent 15 époques et la prédiction du CNN utilise l’argmax [7].</p>
+    <h3>Indicateurs de comparaison</h3>
+    <table aria-label="Définition des indicateurs">
+      <thead><tr><th>Indicateur</th><th>Interprétation</th></tr></thead>
+      <tbody>
+        <tr><td>Accuracy</td><td>Part totale d’images correctement classées.</td></tr>
+        <tr><td>F1 macro</td><td>Moyenne des F1 des sept classes. Le F1 combine précision et rappel pour chaque classe.</td></tr>
+        <tr><td>Balanced Accuracy</td><td>Moyenne des rappels des classes présentes dans la partition évaluée.</td></tr>
+        <tr><td>Rappel par classe</td><td>Part des images d’une classe réelle attribuées à cette classe.</td></tr>
+        <tr><td>Matrice de confusion</td><td>Effectifs par couple de classes, avec la classe réelle en ligne et la prédiction en colonne.</td></tr>
+      </tbody>
+    </table>
+    <p class="caption">Tableau 2. Les indicateurs suivent les conventions du module d’évaluation public [4].</p>
+    <h3>Traçabilité de la campagne disponible</h3>
+    <p>Le CSV complet transcrit les tableaux enregistrés dans les cellules 35 et 36 de la version relue du notebook, pour Validation et Test figé. Il contient 14 lignes à six décimales, toutes pour la graine 42. L’audit Colab a vérifié séparément le chargeur sur Train et Validation. Les valeurs Test proviennent des sorties conservées de la campagne [4, 7].</p>
+  </section>
+
+  <section aria-labelledby="resultats">
+    <h2 id="resultats">4. Résultats</h2>
+    <p>Le tableau 3 reprend les scores des sept scénarios sur les deux partitions réelles. Chaque résultat correspond à la graine 42 [7].</p>
+    <table aria-label="Résultats historiques de la campagne">
+      <thead>
+        <tr><th rowspan="2">Scénario</th><th colspan="3">Validation (%)</th><th colspan="3">Test figé (%)</th></tr>
+        <tr><th class="num">Acc.</th><th class="num">F1</th><th class="num">BA</th><th class="num">Acc.</th><th class="num">F1</th><th class="num">BA</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>CNN réel</td><td class="num">68,49</td><td class="num">23,46</td><td class="num">21,27</td><td class="num">68,93</td><td class="num">23,34</td><td class="num">21,45</td></tr>
+        <tr><td>Augm. classique</td><td class="num">67,90</td><td class="num">18,17</td><td class="num">17,88</td><td class="num">67,88</td><td class="num">16,89</td><td class="num">17,27</td></tr>
+        <tr><td>Sur-échantillonnage</td><td class="num">68,59</td><td class="num">28,08</td><td class="num">25,16</td><td class="num">68,28</td><td class="num">28,64</td><td class="num">26,32</td></tr>
+        <tr><td>Réel + CVAE</td><td class="num">67,50</td><td class="num">27,25</td><td class="num">25,66</td><td class="num">68,23</td><td class="num">29,08</td><td class="num">28,33</td></tr>
+        <tr><td>Réel + cGAN</td><td class="num">67,40</td><td class="num">19,03</td><td class="num">18,62</td><td class="num">67,48</td><td class="num">16,68</td><td class="num">17,23</td></tr>
+        <tr><td>TSTR CVAE</td><td class="num">40,98</td><td class="num">19,19</td><td class="num">27,59</td><td class="num">41,70</td><td class="num">19,53</td><td class="num">27,40</td></tr>
+        <tr><td>TSTR cGAN</td><td class="num">50,65</td><td class="num">21,58</td><td class="num">26,69</td><td class="num">49,93</td><td class="num">21,63</td><td class="num">25,91</td></tr>
+      </tbody>
+    </table>
+    <p class="caption">Tableau 3. Acc. = accuracy, F1 = F1 macro, BA = Balanced Accuracy. Arrondi après calcul à partir du CSV.</p>
+    <h3>Comparaison des variantes</h3>
+    <p>Sur Test, par rapport au CNN réel, le F1 macro gagne 5,74 points (+24,59 %) avec le CVAE et 5,29 points (+22,68 %) avec le sur-échantillonnage. Il recule de 6,66 points (−28,55 %) avec le cGAN ajouté. Le CVAE dépasse le sur-échantillonnage de 0,45 point sur Test et se situe 0,83 point en dessous sur Validation.</p>
+    <h3>Rappels des classes visées</h3>
+    <p>Sur Test, le rappel de <code>df</code> passe de 0,00 % avec le CNN réel à 4,35 % avec le sur-échantillonnage et 13,04 % avec le CVAE. Pour <code>vasc</code>, il passe de 3,45 % à 41,38 % et 48,28 %. Pour <code>akiec</code>, ces trois scénarios donnent 13,64 %. En TSTR, les deux variantes ont une Balanced Accuracy supérieure au CNN réel sur Test, avec un F1 macro inférieur.</p>
+    <h3>Résultats visuels</h3>
+    <p>Les grilles d’images de la campagne et les matrices de confusion d’origine restent indisponibles dans le dépôt examiné. Leur examen est nécessaire avant d’inclure des exemples visuels ou d’attribuer les écarts à la diversité, aux artefacts ou à la fidélité des images générées.</p>
+  </section>
+
+  <section aria-labelledby="discussion">
+    <h2 id="discussion">5. Discussion et éthique</h2>
+    <h3>Portée de la comparaison</h3>
+    <p>Les écarts observés invitent à comparer l’augmentation synthétique à une méthode simple. Dans la campagne publiée, le sur-échantillonnage atteint un F1 macro proche de celui du CVAE. Les informations disponibles laissent ouvertes les contributions de la quantité d’images ajoutées, de leur contenu et de la variabilité de l’entraînement. Une graine expérimentale ne fournit aucune estimation de cette variabilité. La baisse observée avec le cGAN est propre au scénario mesuré. Elle ne suffit pas à établir une limite générale de l’architecture ni à diagnostiquer un défaut de génération.</p>
+    <p>Les rappels montrent que les classes ciblées évoluent différemment. Par exemple, le TSTR CVAE reconnaît 62,33 % des <code>mel</code> sur Test, contre 18,39 % avec le CNN réel. Son rappel pour <code>nv</code> tombe à 46,61 %, contre 96,94 % avec le CNN réel. Les matrices de confusion restent nécessaires pour retracer les destinations des erreurs. Les résultats du CNN mesurent la classification sur le jeu et la partition examinés.</p>
+    <h3>Représentativité, mémorisation et confidentialité</h3>
+    <p>Les générateurs apprennent à partir d’un corpus produit dans des contextes de collecte particuliers. Une augmentation numérique des classes rares ne corrige pas automatiquement la couverture des phototypes, des populations ou des conditions de prise de vue. Le nombre limité d’exemples pour une classe peut aussi augmenter le risque de reproduire des motifs proches des images d’apprentissage. Les traces publiques ne documentent pas de contrôle de mémorisation. Il reste pertinent de rechercher les voisins les plus proches et d’examiner les correspondances avant tout partage d’exemples.</p>
+    <p>Les documents publics doivent privilégier les mesures agrégées. Les données brutes, les images cliniques, les poids et les liens privés restent hors du dépôt. Toute sortie montrée dans un cadre autorisé doit être identifiée comme synthétique, avec la classe fournie au générateur. Le dépôt renvoie aux conditions de réutilisation des données [8].</p>
+    <h3>Usage pédagogique</h3>
+    <p>La résolution de 64 × 64 peut masquer des structures fines. Une image visuellement plausible peut manquer de signes pertinents ou présenter des artefacts. DermaGen AI est destiné à la formation et à la démonstration. L’usage comme dispositif de diagnostic ou comme aide à une décision clinique est exclu.</p>
+  </section>
+
+  <section aria-labelledby="conclusion">
+    <h2 id="conclusion">6. Conclusion et perspectives</h2>
+    <p>Pour la graine 42, le CVAE et le sur-échantillonnage dépassent le CNN réel en F1 macro sur les deux partitions. Leur ordre s’inverse entre Validation et Test et le gain de rappel varie selon la classe. L’ajout d’images du cGAN obtient un F1 macro inférieur au CNN réel dans cette campagne.</p>
+    <p>Les matrices de confusion et les figures autorisées d’origine restent à réunir pour compléter le rapport. Une évaluation ultérieure sur plusieurs graines permettrait d’étudier la stabilité des écarts. La relecture technique de Zakaria reste attendue sur les faits de la campagne.</p>
+
+    <h3>Références</h3>
+    <ol class="references">
+      <li>Yang, J., Shi, R., Wei, D. et al. (2024). MedMNIST+, version 3.0. Zenodo. <a href="https://zenodo.org/records/10519652">Dépôt de données</a>.</li>
+      <li>Yang, J., Shi, R., Wei, D. et al. (2023). MedMNIST v2: A large-scale lightweight benchmark for 2D and 3D biomedical image classification. <em>Scientific Data</em>, 10, 41. <a href="https://doi.org/10.1038/s41597-022-01721-8">Publication</a>.</li>
+      <li>Tschandl, P., Rosendahl, C. et Kittler, H. (2018). The HAM10000 dataset. <em>Scientific Data</em>, 5, 180161. <a href="https://www.nature.com/articles/sdata2018161/tables/1">Tableau des effectifs</a>.</li>
+      <li>DermaGen AI. Protocole et modules de données, de classification, de génération et d’évaluation. <a href="https://github.com/ZED-abd/dermagen-ai/tree/975642599ac8218863895771ea79fdfcfd0e10b2">Dépôt au commit 9756425</a>.</li>
+      <li>DermaGen AI. Fiche technique du CVAE. <a href="https://github.com/ZED-abd/dermagen-ai/blob/87a8f78f7c7114edc7ffe208aaf3d90c4ad19c9a/docs/cvae_model_card.md">Fiche du modèle</a>.</li>
+      <li>DermaGen AI. Fiche technique du cGAN. <a href="https://github.com/ZED-abd/dermagen-ai/blob/87a8f78f7c7114edc7ffe208aaf3d90c4ad19c9a/docs/cgan_model_card.md">Fiche du modèle</a>.</li>
+      <li>DermaGen AI. Agrégats historiques, Validation et Test, graine 42. <a href="https://github.com/ZED-abd/dermagen-ai/blob/d4e125e6a6e6ecd355fc97119f648863a22b78c8/results/historical_metrics_full.csv">CSV historique complet</a> et <a href="https://github.com/ZED-abd/dermagen-ai/blob/d4e125e6a6e6ecd355fc97119f648863a22b78c8/results/historical_metrics_provenance.md">note de provenance</a>.</li>
+      <li>DermaGen AI. DermaMNIST+, données et droits. <a href="https://github.com/ZED-abd/dermagen-ai/blob/87a8f78f7c7114edc7ffe208aaf3d90c4ad19c9a/docs/dataset-licences.md">Fiche des données et des droits</a>.</li>
+    </ol>
+  </section>
+</body>
+</html>
