@@ -20,3 +20,7 @@ Suggestions mineures pour la prochaine version :
 - Consigner séparément la [nouvelle validation locale des poids et de Gradio](demo-validation.md) ; elle ne confère pas de validité clinique.
 
 Verdict : cohérence scientifique des chiffres et du protocole confirmée. Révision mineure de la fraîcheur des preuves et relecture finale par l'équipe encore nécessaires. Aucun entraînement ni nouvelle lecture des tableaux Test.
+
+## Validation de la version révisée — PR #14
+
+La version de sept pages révisée par Ismail, [commit bab44ad](https://github.com/ZED-abd/dermagen-ai/commit/bab44ad6fe905b860ce8e7031e2c24e5da3e2de3), a été relue : les 42 scores correspondent au CSV, les effectifs et le MD5 sont intégrés, la figure originale de Validation est présente, le contrôle exploratoire des voisins et ses limites sont expliqués. Zakaria a approuvé la fusion le 26 décembre 2026. La [PR #14](https://github.com/ZED-abd/dermagen-ai/pull/14) a été fusionnée sur main et l’[issue #6](https://github.com/ZED-abd/dermagen-ai/issues/6) clôturée. Les suggestions ci-dessus décrivent donc la relecture initiale, et non des écarts encore ouverts. La répétition orale commune et les droits de diffusion restent distincts de cette validation.

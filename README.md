@@ -13,7 +13,7 @@ Projet académique de génération conditionnelle d’images dermatologiques sur
 
 ## Vérification rapide (sans jeu de données)
 
-Sur Python 3.12, installer NumPy et TensorFlow CPU dans un environnement virtuel, puis exécuter :
+Avec Python 3.12, créer un environnement virtuel dans le dépôt (`python -m venv .venv`). L’activer avec `source .venv/bin/activate` sous Linux/macOS ou `.venv\Scripts\Activate.ps1` sous Windows PowerShell. Puis exécuter :
 
 ```sh
 python -m pip install -r requirements-demo.txt
@@ -21,6 +21,14 @@ python -m unittest discover -s tests -v
 ```
 
 Les tests CNN et génératifs effectuent des mises à jour sur deux images factices. Le CVAE contrôle aussi la sauvegarde/relecture d'un modèle non entraîné sur le jeu réel, et le cGAN vérifie que les deux réseaux sont mis à jour. Pour charger les données réelles, récupérer `dermamnist_64.npz` depuis le [dépôt officiel MedMNIST+ sur Zenodo](https://zenodo.org/records/10519652), puis appeler `load_for_training(chemin)` dans `dermagen.data` : seules les partitions Train et Validation sont ouvertes. Les images sont normalisées une seule fois et le Test reste réservé à l'évaluation après gel.
+
+Le contrôle des agrégats ne requiert que la bibliothèque standard Python :
+
+```sh
+python results/verify_historical_figures.py
+```
+
+La [configuration GitHub Actions](.github/workflows/cpu-tests.yml) prévoit les mêmes tests CPU et contrôles de documentation (sans données réelles, poids ou secrets).
 
 ## Modèles génératifs
 
@@ -85,11 +93,14 @@ Les deux poids d’inférence originaux ont été chargés et les seize sorties 
 - [`notebooks/`](notebooks/README.md) : version assainie du notebook original et garde-fous.
 - [`configs/`](configs/README.md) et [`data/`](data/README.md) : protocole attesté et acquisition locale, sans données versionnées.
 - [`results/`](results/README.md) : résultats et figures agrégés de la campagne historique.
+- [Rapport scientifique final (PDF, 7 pages)](report/DermaGen_AI_Rapport.pdf) : version révisée validée et intégrée par la PR #14.
+- [Déroulé de soutenance (10 min)](docs/soutenance.md) : script de présentation, démonstration et questions.
+- [Checklist finale](docs/release-checklist.md) : preuves, limites et conditions de publication.
 - [Notes v1.0.0 (brouillon)](docs/release-notes-v1.0.0.md) : préparation, aucune release publiée.
 - [`docs/sources.md`](docs/sources.md) : références, inventaire des artefacts et règles de publication.
 - [`docs/roadmap.md`](docs/roadmap.md) : jalons de reproductibilité et de soutenance.
 
-Le code cible TensorFlow/Keras et Google Colab ou Kaggle avec un plafond de 12 Go de VRAM. Les jeux de données, checkpoints et archives ne sont pas versionnés.
+Le code cible TensorFlow/Keras et Google Colab ou Kaggle avec un objectif de plafond de 12 Go de VRAM ; aucune garantie de consommation universelle n’est établie. Les jeux de données, checkpoints et archives ne sont pas versionnés.
 
 **Usage pédagogique uniquement.** Le projet ne valide ni un diagnostic ni un usage clinique ; les images générées ne doivent pas être utilisées à ces fins.
 

@@ -1,6 +1,6 @@
 # DermaGen AI · Réflexion éthique
 
-Version pour relecture · [Issue #6](https://github.com/ZED-abd/dermagen-ai/issues/6)
+Rapport validé le 26 décembre 2026 · [Issue #6](https://github.com/ZED-abd/dermagen-ai/issues/6)
 
 ## Usage pédagogique
 
@@ -12,7 +12,7 @@ Les effectifs globaux du corpus HAM10000 illustrent le déséquilibre du problè
 
 ## Mémorisation et confidentialité
 
-Un générateur peut produire une image proche d’un exemple d’entraînement, notamment lorsque peu d’exemples sont disponibles pour une classe. Avant de diffuser des sorties autorisées, une recherche des voisins les plus proches dans Train et une inspection des correspondances suspectes peuvent aider à repérer une reproduction. La campagne publique ne documente pas ce contrôle. L’indépendance des partitions au niveau du patient ou de la lésion demeure également à vérifier. [Inventaire des artefacts](https://github.com/ZED-abd/dermagen-ai/blob/87a8f78f7c7114edc7ffe208aaf3d90c4ad19c9a/docs/sources.md)
+Un générateur peut produire une image proche d’un exemple d’entraînement, notamment lorsque peu d’exemples sont disponibles pour une classe. Avant de diffuser des sorties autorisées, une recherche des voisins les plus proches dans Train et une inspection des correspondances suspectes peuvent aider à repérer une reproduction. La campagne documente un contrôle exploratoire des voisins retenus dans Train : aucune copie exacte parmi les voisins examinés (RMSE minimale 0,036663 pour CVAE et 0,059234 pour cGAN). Ce résultat limité, conservé dans la [relecture scientifique](report-review.md), ne permet pas d’exclure la mémorisation ni d’autoriser la diffusion. L’indépendance des partitions au niveau du patient ou de la lésion demeure également à vérifier. [Inventaire des artefacts](https://github.com/ZED-abd/dermagen-ai/blob/87a8f78f7c7114edc7ffe208aaf3d90c4ad19c9a/docs/sources.md)
 
 Les données brutes, images cliniques, poids et liens privés doivent rester hors du dépôt. Les mesures agrégées constituent la base de l’analyse publique. Toute diffusion d’images requiert de vérifier leur provenance et les conditions de réutilisation documentées. [Données et droits](https://github.com/ZED-abd/dermagen-ai/blob/87a8f78f7c7114edc7ffe208aaf3d90c4ad19c9a/docs/dataset-licences.md)
 
@@ -24,4 +24,4 @@ Les données brutes, images cliniques, poids et liens privés doivent rester hor
 
 - Réserver les images et les modèles aux démonstrations et exercices pédagogiques. DermaGen AI exclut tout usage comme dispositif de diagnostic ou comme aide à une décision clinique.
 - Indiquer clairement la provenance synthétique des sorties et conserver la démonstration en local.
-- Présenter les résultats avec leur partition, leur graine et la provenance des mesures. Les rappels vérifiés figurent dans l’[analyse des résultats](../results/README.md). Les matrices de confusion restent à vérifier à leur source.
+- Présenter les résultats avec leur partition, leur graine et la provenance des mesures. Les rappels vérifiés figurent dans l’[analyse des résultats](../results/README.md). Les 14 matrices de Validation et Test figé, deux matrices de référence et leurs agrégats ont été vérifiés à partir des artefacts historiques ([provenance](../results/historical_figures_provenance.md)), sans nouveau Test.
