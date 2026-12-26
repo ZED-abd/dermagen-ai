@@ -10,7 +10,9 @@ __pycache__/
 !.env.example
 
 # Local data, training outputs, and model weights
-/data/
+# Keep only the acquisition guide; all local data remain excluded.
+/data/*
+!/data/README.md
 /artifacts/
 /checkpoints/
 /outputs/
@@ -25,3 +27,7 @@ __pycache__/
 *.tflite
 *.zip
 *.tar.gz
+
+# Notebook-generated local campaign outputs (never commit by accident)
+/dermagen_resultats/
+/notebooks/dermagen_resultats/

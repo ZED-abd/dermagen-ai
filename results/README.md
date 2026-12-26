@@ -77,3 +77,5 @@ Le rappel rapporte les bonnes prédictions au nombre d’images réelles de la c
 Le dépôt publie les rappels et les scores agrégés. La répartition des erreurs entre paires de classes nécessite les matrices de confusion ou les prédictions d’origine. Aucune matrice de confusion ni figure authentique de la campagne n’est jointe aux sources publiques consultées. La comparaison visuelle reste en attente de ces artefacts.
 
 Une seule graine figure dans les tableaux. L’inversion de l’ordre CVAE/sur-échantillonnage entre Validation et Test et le faible écart sur Test invitent à limiter l’interprétation à ces mesures. La dispersion entre entraînements et la stabilité des écarts restent inconnues.
+
+> **Mise à jour technique du 26 décembre 2026 (assistance IA) :** les matrices originales Validation et Test figé ainsi que les courbes historiques ont été récupérées depuis les artefacts privés de la campagne. Voir [provenance et contrôles](historical_figures_provenance.md), [matrices](confusion_matrices/) et [figures](figures/). Ce complément n'est pas une nouvelle évaluation et ne modifie pas l'interprétation scientifique d'Ismail.

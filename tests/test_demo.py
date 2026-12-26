@@ -59,7 +59,7 @@ class DemoTests(unittest.TestCase):
             response = client.get("/config")
             self.assertEqual(response.status_code, 200)
             config = response.json()
-            self.assertTrue(any(c["props"].get("label") == "Images synthétiques"
+            self.assertTrue(any(c["props"].get("label") == "Images synthétiques" and c["props"].get("format") == "png"
                                 for c in config["components"]))
             self.assertTrue(any(d.get("api_name") == "generate"
                                 for d in config["dependencies"]))

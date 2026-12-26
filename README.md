@@ -2,7 +2,7 @@
 
 Projet académique de génération conditionnelle d’images dermatologiques sur DermaMNIST+ (RGB, 64 × 64). L’objectif est de mesurer si des exemples synthétiques ajoutés au jeu d’entraînement améliorent la classification des classes minoritaires, et de comparer cette méthode à des alternatives simples.
 
-**État de ce dépôt :** structure, chargement des partitions, CNN de référence sans augmentation, modèles génératifs modulaires AE, VAE, CVAE et cGAN, génération conditionnelle, métriques d’évaluation et interface Gradio locale. Le notebook expérimental, ses poids et ses résultats historiques restent à part. Les tests ci-dessous ne reproduisent pas la campagne historique.
+**État de ce dépôt :** structure, chargement des partitions, CNN de référence sans augmentation, modèles génératifs modulaires AE, VAE, CVAE et cGAN, génération conditionnelle, métriques d’évaluation et interface Gradio locale. Le [notebook expérimental assaini](notebooks/DermaGen_AI.ipynb) est disponible sans sorties ni métadonnées privées ; les poids et archives restent locaux. Les tests ci-dessous ne reproduisent pas la campagne historique.
 
 ## Protocole
 
@@ -53,7 +53,7 @@ x_aug, y_aug = augment_training(x_train, y_train, x_cvae, y_cvae)
 
 Les variantes conservent le même jeu réel ; les images de validation et Test ne sont pas augmentées. `classification_metrics(y_true, y_pred)` calcule la matrice de confusion, l'accuracy, le F1 macro, la balanced accuracy et les rappels par classe. `evaluate_frozen_test(model, chemin_npz, checkpoints_frozen=True)` n'ouvre Test qu'après confirmation explicite du gel (aucun fit, aucune sélection de modèle). Cette confirmation ne remplace pas la discipline expérimentale : évaluer une seule fois chaque scénario gelé, puis archiver les résultats.
 
-[Mesures historiques agrégées](results/historical_metrics_full.csv) : sept scénarios sur Validation et Test, graine 42 (une seule campagne), retranscrits le 26 décembre à partir des sorties conservées dans le notebook. La [note de traçabilité](results/historical_metrics_provenance.md) précise le protocole, les quotas et les limites ; les quatre valeurs initiales restent dans `historical_metrics.csv`. Aucun fit ni nouveau score Test. L'interprétation et l'éthique restent des contributions documentaires séparées.
+[Mesures historiques agrégées](results/historical_metrics_full.csv) : sept scénarios sur Validation et Test, graine 42 (une seule campagne), retranscrits le 26 décembre à partir des sorties conservées dans le notebook. La [note de traçabilité](results/historical_metrics_provenance.md) précise le protocole, les quotas et les limites ; les quatre valeurs initiales restent dans `historical_metrics.csv`. Aucun fit ni nouveau score Test. Les [matrices et courbes historiques](results/historical_figures_provenance.md) et l’[analyse d’Ismail](results/README.md) sont disponibles ; la [réflexion éthique](docs/ethics.md) est distincte.
 
 ## Reproductibilité et démonstration
 
@@ -78,11 +78,14 @@ python -m dermagen.verify_artifacts --data data/dermamnist_64.npz --cvae-weights
 python -m dermagen.demo --weights artifacts/poids_inference/cvae_decodeur.weights.h5 --model cvae
 ```
 
-Chaque artefact peut être vérifié séparément. La commande contrôle le MD5 officiel avant de charger exclusivement Train/Validation ; elle produit uniquement des agrégats et, pour les poids locaux de confiance, vérifie quatre sorties RGB à graine fixe, sans fit ni lecture des tableaux Test. Une vérification de forme ne prouve ni la provenance d'entraînement ni la qualité clinique. Pour le cGAN, choisir `--model cgan` et le fichier `cgan_generateur.weights.h5`. La démo reste locale.
+Les deux poids d’inférence originaux ont été chargés et les seize sorties de l’API Gradio locale vérifiées pixel à pixel en PNG sans perte le 26/12 ([preuve technique](docs/demo-validation.md)). Chaque artefact peut être vérifié séparément. La commande contrôle le MD5 officiel avant de charger exclusivement Train/Validation ; elle produit uniquement des agrégats et, pour les poids locaux de confiance, vérifie quatre sorties RGB à graine fixe, sans fit ni lecture des tableaux Test. Une vérification de forme ne prouve ni la provenance d'entraînement ni la qualité clinique. Pour le cGAN, choisir `--model cgan` et le fichier `cgan_generateur.weights.h5`. La démo reste locale.
 
 ## Organisation
 
-- [`notebooks/`](notebooks/README.md) : emplacement de la version assainie du notebook.
+- [`notebooks/`](notebooks/README.md) : version assainie du notebook original et garde-fous.
+- [`configs/`](configs/README.md) et [`data/`](data/README.md) : protocole attesté et acquisition locale, sans données versionnées.
+- [`results/`](results/README.md) : résultats et figures agrégés de la campagne historique.
+- [Notes v1.0.0 (brouillon)](docs/release-notes-v1.0.0.md) : préparation, aucune release publiée.
 - [`docs/sources.md`](docs/sources.md) : références, inventaire des artefacts et règles de publication.
 - [`docs/roadmap.md`](docs/roadmap.md) : jalons de reproductibilité et de soutenance.
 
