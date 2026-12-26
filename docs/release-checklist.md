@@ -12,7 +12,7 @@ Périmètre : branche main examinée au [commit f0a5049](https://github.com/ZED-
 
 ## Points à terminer par leurs responsables
 
-- [ ] Vérifier le chargeur du dépôt avec l'archive officielle DermaMNIST+ 64×64, uniquement Train/Validation ; ne pas réévaluer Test pour ajuster.
+- [x] Vérifier le chargeur du dépôt avec l'archive officielle DermaMNIST+ 64×64, uniquement Train/Validation (audit Colab ci-dessous) ; Test non réévalué.
 - [ ] Valider la démonstration locale avec un checkpoint déjà entraîné sur Train et les exemples visuels autorisés ; ne versionner aucun poids ni donnée brute.
 - [ ] Amine : finaliser la documentation dataset/licences (#3) et vérifier les fiches modèle (#4).
 - [ ] Ismail : finaliser l'interprétation des résultats (#5), l'éthique et le rapport 6–8 pages (#6) sur sa branche ; ne pas fusionner de livrable non validé.
@@ -33,7 +33,8 @@ Verdict : **préparation technique substantielle, version non publiable en l'ét
 - [x] Relecture du notebook expérimental privé : 7 scénarios de Validation et 7 du Test figé, avec scores et rappels. Les [mesures agrégées complètes et leur provenance](../results/historical_metrics_provenance.md) sont disponibles pour #5/#6. Les valeurs précédentes sont préservées, aucun nouveau Test.
 - [x] Import local explicite des poids d'inférence exportés par le notebook (`.weights.h5`) : le dépôt propose maintenant une commande de validation sans entraînement ni lecture des tableaux Test, et le mode démo correspondant. La sérialisation et le rejet de poids de topologie incompatible ont été testés sur fixtures.
 - [x] Nouvelle vérification CPU dans un environnement propre : compilation, 25 tests réussis sur fixtures et contrôle des agrégats historiques. Les avertissements TensorFlow n’ont pas bloqué les tests.
-- [ ] Exécuter `python -m dermagen.verify_artifacts` avec l'archive Zenodo originale et les deux poids privés de la campagne. La source et le MD5 officiels ont été confirmés ; le téléchargement de l'archive a renvoyé HTTP 403 depuis l'environnement de vérification. L'archive privée des poids existe dans les sorties sauvegardées du notebook, mais son téléchargement automatique n'a pas abouti. Aucune validation des vrais poids dans le dépôt n'est revendiquée.
+- [x] **Données réelles vérifiées dans un notebook Colab CPU séparé, le 26/12.** Le chargeur du commit `b3831c4` a reçu l’archive officielle Zenodo ; MD5 `b70a2f5635c6199aeaa28c31d7202e1f` confirmé, Train `(7007, 64, 64, 3)` et Validation `(1003, 64, 64, 3)` en float32, min/max 0/1 et sept classes présentes. Effectifs Train dans l'ordre officiel : 228, 359, 769, 80, 779, 4693, 99 ; Validation : 33, 52, 110, 12, 111, 671, 14. Les quotas reproduits sont 131 akiec, 279 df, 260 vasc (670). Aucun fit ni lecture des tableaux Test. Le téléchargement local avait échoué par HTTP 403 ; Colab a résolu ce blocage.
+- [ ] Vérifier les deux fichiers privés `.weights.h5` avec `python -m dermagen.verify_artifacts` et la galerie Gradio du dépôt. L'archive existe dans les sorties sauvegardées du notebook original, mais son téléchargement automatique n'a pas abouti. Aucun modèle aléatoire ne doit être présenté comme entraîné ; aucune validation des vrais poids dans le dépôt n'est revendiquée.
 - [ ] Compléter les livrables de #3 à #6 et la relecture de soutenance avant tag/release.
 
-Résumé : la modularisation et la traçabilité sont avancées ; la validation sur les artefacts réels demeure distincte des tests sur fixtures. Assistance IA, aucune publication de données ou poids.
+Résumé : la modularisation, la traçabilité et la validation du chargeur réel sont avancées ; les poids historiques restent à vérifier dans le dépôt. Assistance IA, aucune publication de données ou poids.
