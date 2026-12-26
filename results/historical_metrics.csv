@@ -1,0 +1,5 @@
+scenario,split,seed,macro_f1
+real_only,test,42,0.2334
+real_plus_cvae,test,42,0.2908
+oversampling,test,42,0.2864
+real_plus_cgan,test,42,0.1668

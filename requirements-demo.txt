@@ -1,0 +1,8 @@
+# Environnement CPU de vérification (Python 3.12)
+tensorflow-cpu==2.20.0
+numpy==2.5.5
+keras==3.16.0
+gradio==5.49.1
+
+# Support des environnements avec proxy SOCKS (p. ex. notebook distant).
+httpx[socks]==0.29.0
